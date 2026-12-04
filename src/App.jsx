@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 import "./App.css";
 import profileImage from "./assets/profile.jpg";
@@ -502,6 +501,16 @@ function App() {
             <h3>{t.certificationName}</h3>
             <p>{t.certificationProvider}</p>
             <span>{t.certificationDate}</span>
+
+            <a
+              href="https://coursera.org/share/499d32be348a84c86728f6834ae2cf0b"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn primary-btn"
+              style={{ display: "inline-flex", marginTop: "14px" }}
+            >
+              {isArabic ? "عرض الشهادة" : "View Certificate"} ↗
+            </a>
           </div>
         </article>
       </section>
