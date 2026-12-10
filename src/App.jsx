@@ -35,15 +35,15 @@ const content = {
       },
       {
         title: "Backend Development",
-        text: "PHP · Node.js · REST APIs",
+        text: "PHP · Node.js · REST APIs · Bash / Shell Scripting",
       },
       {
         title: "Databases",
         text: "MySQL · PostgreSQL · Prisma",
       },
       {
-        title: "Development Tools",
-        text: "Git · GitHub · VS Code · Vite",
+        title: "Development & OS Tools",
+        text: "Linux CLI · Git · GitHub · VS Code · Vite",
       },
       {
         title: "Cybersecurity Foundations",
@@ -101,9 +101,22 @@ const content = {
       "Uses Spearman correlation, Cronbach’s Alpha, and bootstrap confidence intervals.",
     ],
     certificationsTitle: "Certifications",
-    certificationName: "Cybersecurity Awareness Essentials for Employees",
-    certificationProvider: "Knowledge Accelerators · Coursera",
-    certificationDate: "Completed November 19, 2026",
+    certifications: [
+      {
+        name: "Hands-on Introduction to Linux Commands and Shell Scripting",
+        provider: "IBM · Coursera",
+        date: "Completed December 9, 2026",
+        credentialId: "CBO4W2F7EQRM",
+        link: "https://coursera.org/share/8eeff6d73be6ca58a497b6e978a4ed35",
+      },
+      {
+        name: "Cybersecurity Awareness Essentials for Employees",
+        provider: "Knowledge Accelerators · Coursera",
+        date: "Completed November 19, 2026",
+        credentialId: "PZQIT0J2P727",
+        link: "https://coursera.org/share/499d32be348a84c86728f6834ae2cf0b",
+      },
+    ],
     educationTitle: "Education",
     university: "Universitas Muhammadiyah Purwokerto",
     major: "Informatics Engineering",
@@ -152,16 +165,16 @@ const content = {
         text: "HTML · CSS · JavaScript · React",
       },
       {
-        title: "تطوير الخلفية",
-        text: "PHP · Node.js · REST APIs",
+        title: "تطوير الخلفية والأنظمة",
+        text: "PHP · Node.js · REST APIs · Bash / Shell Scripting",
       },
       {
         title: "قواعد البيانات",
         text: "MySQL · PostgreSQL · Prisma",
       },
       {
-        title: "أدوات التطوير",
-        text: "Git · GitHub · VS Code · Vite",
+        title: "أدوات التطوير وأنظمة التشغيل",
+        text: "Linux CLI · Git · GitHub · VS Code · Vite",
       },
       {
         title: "أساسيات الأمن السيبراني",
@@ -219,9 +232,22 @@ const content = {
       "تستخدم ارتباط سبيرمان ومعامل ألفا كرونباخ وفواصل الثقة باستخدام Bootstrap.",
     ],
     certificationsTitle: "الشهادات",
-    certificationName: "أساسيات التوعية بالأمن السيبراني للموظفين",
-    certificationProvider: "Knowledge Accelerators · Coursera",
-    certificationDate: "تاريخ الإكمال: 19 نوفمبر 2026",
+    certifications: [
+      {
+        name: "مقدمة عملية لأوامر لينكس والبرمجة النصية (Linux Commands & Shell Scripting)",
+        provider: "IBM · Coursera",
+        date: "تاريخ الإكمال: 9 ديسمبر 2026",
+        credentialId: "CBO4W2F7EQRM",
+        link: "https://coursera.org/share/8eeff6d73be6ca58a497b6e978a4ed35",
+      },
+      {
+        name: "أساسيات التوعية بالأمن السيبراني للموظفين",
+        provider: "Knowledge Accelerators · Coursera",
+        date: "تاريخ الإكمال: 19 نوفمبر 2026",
+        credentialId: "PZQIT0J2P727",
+        link: "https://coursera.org/share/499d32be348a84c86728f6834ae2cf0b",
+      },
+    ],
     educationTitle: "التعليم",
     university: "جامعة المحمدية بورواكرتو",
     major: "هندسة المعلوماتية",
@@ -492,27 +518,38 @@ function App() {
           <h2>{t.certificationsTitle}</h2>
         </div>
 
-        <article className="certification-card">
-          <div className="certification-icon" aria-hidden="true">
-            ✓
-          </div>
+        <div
+          className="certifications-list"
+          style={{ display: "flex", flexDirection: "column", gap: "20px" }}
+        >
+          {t.certifications.map((cert) => (
+            <article className="certification-card" key={cert.credentialId}>
+              <div className="certification-icon" aria-hidden="true">
+                ✓
+              </div>
 
-          <div className="certification-info">
-            <h3>{t.certificationName}</h3>
-            <p>{t.certificationProvider}</p>
-            <span>{t.certificationDate}</span>
+              <div className="certification-info">
+                <h3>{cert.name}</h3>
+                <p>{cert.provider}</p>
+                <span>
+                  {cert.date} · ID: {cert.credentialId}
+                </span>
 
-            <a
-              href="https://coursera.org/share/499d32be348a84c86728f6834ae2cf0b"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn primary-btn"
-              style={{ display: "inline-flex", marginTop: "14px" }}
-            >
-              {isArabic ? "عرض الشهادة" : "View Certificate"} ↗
-            </a>
-          </div>
-        </article>
+                <div>
+                  <a
+                    href={cert.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn primary-btn"
+                    style={{ display: "inline-flex", marginTop: "14px" }}
+                  >
+                    {isArabic ? "عرض الشهادة" : "View Certificate"} ↗
+                  </a>
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
       </section>
 
       {/* Education */}
@@ -545,8 +582,8 @@ function App() {
           <p>{t.cvDescription}</p>
 
           <a
-            href="/Abdalrahim_Agadouf_CV_Updated_v2.pdf"
-            download="Abdalrahim Agadouf_CV.pdf"
+            href="/Abdalrahim_Agadouf_CV_Professional.pdf"
+            download="Abdalrahim_Agadouf_CV.pdf"
             className="btn primary-btn cv-download-btn"
           >
             <span aria-hidden="true">📥</span>
